@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://numbat.io/click-id-registry/schema.json",
+  "title": "Click ID Registry",
+  "description": "Which URL parameters, UTM values and referrer hosts identify the platform that sent a visit, and whether that visit was paid.",
+  "type": "object",
+  "required": [
+    "version",
+    "click_ids",
+    "paid_mediums",
+    "email_mediums",
+    "ai_mediums",
+    "utm_source_platform",
+    "referrer_platform",
+    "ai_platform",
+    "search_hosts",
+    "platform_kind"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": {
+      "type": "string",
+      "description": "Classifier rules version this export was taken from."
+    },
+    "click_ids": {
+      "type": "array",
+      "description": "Ordered. The order is the platform-inference precedence when more than one parameter is present on a URL.",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["parameter", "platform", "confidence", "paid", "per_click"],
+        "additionalProperties": false,
+        "properties": {
+          "parameter": {
+            "type": "string",
+            "description": "The URL query parameter name, case-sensitive as the platform stamps it."
+          },
+          "platform": { "$ref": "#/$defs/platform" },
+          "confidence": {
+            "enum": ["definitive", "ambiguous"],
+            "description": "definitive: the platform stamps this only on a billed click. ambiguous: it is stamped on organic traffic too, so the parameter alone proves nothing about the channel."
+          },
+          "paid": {
+            "type": ["boolean", "null"],
+            "description": "true when presence proves paid traffic. null when confidence is ambiguous — corroborate with a paid utm_medium."
+          },
+          "per_click": {
+            "type": "boolean",
+            "description": "true when the platform mints a fresh value for every click, so distinct values count distinct ad clicks."
+          }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "confidence": { "const": "ambiguous" } } },
+            "then": { "properties": { "paid": { "const": null } } }
+          },
+          {
+            "if": { "properties": { "confidence": { "const": "definitive" } } },
+            "then": { "properties": { "paid": { "const": true } } }
+          }
+        ]
+      }
+    },
+    "paid_mediums": {
+      "type": "array",
+      "description": "utm_medium values that mean paid. Compared after stripping non-alphanumerics and lowercasing, so paid-social matches paidsocial.",
+      "items": { "type": "string" },
+      "uniqueItems": true
+    },
+    "email_mediums": {
+      "type": "array",
+      "description": "The organic email spellings. Deliberately disjoint from paid_mediums.",
+      "items": { "type": "string" },
+      "uniqueItems": true
+    },
+    "ai_mediums": {
+      "type": "array",
+      "description": "utm_medium values other tools emit for AI assistant traffic.",
+      "items": { "type": "string" },
+      "uniqueItems": true
+    },
+    "utm_source_platform": {
+      "type": "object",
+      "description": "utm_source value to platform.",
+      "additionalProperties": { "$ref": "#/$defs/platform" }
+    },
+    "referrer_platform": {
+      "type": "object",
+      "description": "Referrer host to ad platform. Matched label-anchored: the host equals the domain or ends with a dot plus the domain. A bare substring test misattributes wildly.",
+      "additionalProperties": { "$ref": "#/$defs/platform" }
+    },
+    "ai_platform": {
+      "type": "object",
+      "description": "Referrer host to AI assistant. Host-only, because no assistant mints a click ID or tags its outbound links.",
+      "additionalProperties": { "$ref": "#/$defs/platform" }
+    },
+    "search_hosts": {
+      "type": "array",
+      "description": "Search engines that sell us no ads. Without them an organic visit from one reads as a referral.",
+      "items": { "type": "string" },
+      "uniqueItems": true
+    },
+    "platform_kind": {
+      "type": "object",
+      "description": "What kind of place each platform is. Every platform any map above can produce has an entry.",
+      "additionalProperties": { "enum": ["search", "social", "ai", "other"] }
+    }
+  },
+  "$defs": {
+    "platform": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Lower-case platform slug, for example google, meta, chatgpt."
+    }
+  }
+}

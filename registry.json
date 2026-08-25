@@ -1,0 +1,243 @@
+{
+  "$schema": "./schema.json",
+  "version": "v4",
+  "click_ids": [
+    {
+      "parameter": "gclid",
+      "platform": "google",
+      "confidence": "definitive",
+      "paid": true,
+      "per_click": true
+    },
+    {
+      "parameter": "wbraid",
+      "platform": "google",
+      "confidence": "definitive",
+      "paid": true,
+      "per_click": true
+    },
+    {
+      "parameter": "gbraid",
+      "platform": "google",
+      "confidence": "definitive",
+      "paid": true,
+      "per_click": true
+    },
+    {
+      "parameter": "li_fat_id",
+      "platform": "linkedin",
+      "confidence": "definitive",
+      "paid": true,
+      "per_click": true
+    },
+    {
+      "parameter": "msclkid",
+      "platform": "microsoft",
+      "confidence": "definitive",
+      "paid": true,
+      "per_click": true
+    },
+    {
+      "parameter": "rdt_cid",
+      "platform": "reddit",
+      "confidence": "definitive",
+      "paid": true,
+      "per_click": true
+    },
+    {
+      "parameter": "ttclid",
+      "platform": "tiktok",
+      "confidence": "definitive",
+      "paid": true,
+      "per_click": true
+    },
+    {
+      "parameter": "twclid",
+      "platform": "x",
+      "confidence": "definitive",
+      "paid": true,
+      "per_click": true
+    },
+    {
+      "parameter": "dclid",
+      "platform": "google",
+      "confidence": "definitive",
+      "paid": true,
+      "per_click": true
+    },
+    {
+      "parameter": "ScCid",
+      "platform": "snapchat",
+      "confidence": "definitive",
+      "paid": true,
+      "per_click": true
+    },
+    {
+      "parameter": "sccid",
+      "platform": "snapchat",
+      "confidence": "definitive",
+      "paid": true,
+      "per_click": true
+    },
+    {
+      "parameter": "yclid",
+      "platform": "yandex",
+      "confidence": "definitive",
+      "paid": true,
+      "per_click": true
+    },
+    {
+      "parameter": "tblci",
+      "platform": "taboola",
+      "confidence": "definitive",
+      "paid": true,
+      "per_click": true
+    },
+    {
+      "parameter": "dicbo",
+      "platform": "outbrain",
+      "confidence": "definitive",
+      "paid": true,
+      "per_click": true
+    },
+    {
+      "parameter": "fbclid",
+      "platform": "meta",
+      "confidence": "ambiguous",
+      "paid": null,
+      "per_click": true
+    },
+    {
+      "parameter": "srsltid",
+      "platform": "google",
+      "confidence": "ambiguous",
+      "paid": null,
+      "per_click": false
+    },
+    {
+      "parameter": "epik",
+      "platform": "pinterest",
+      "confidence": "ambiguous",
+      "paid": null,
+      "per_click": true
+    },
+    {
+      "parameter": "gad_source",
+      "platform": "google",
+      "confidence": "ambiguous",
+      "paid": null,
+      "per_click": false
+    }
+  ],
+  "paid_mediums": [
+    "banner",
+    "cpa",
+    "cpc",
+    "cpm",
+    "cpv",
+    "display",
+    "paid",
+    "paidsocial",
+    "ppc",
+    "remarketing",
+    "retargeting"
+  ],
+  "email_mediums": [
+    "email",
+    "newsletter"
+  ],
+  "ai_mediums": [
+    "aiassistant"
+  ],
+  "utm_source_platform": {
+    "google": "google",
+    "googleads": "google",
+    "adwords": "google",
+    "youtube": "google",
+    "linkedin": "linkedin",
+    "linkedinads": "linkedin",
+    "facebook": "meta",
+    "instagram": "meta",
+    "meta": "meta",
+    "fb": "meta",
+    "ig": "meta",
+    "bing": "microsoft",
+    "bingads": "microsoft",
+    "microsoftads": "microsoft",
+    "reddit": "reddit",
+    "tiktok": "tiktok",
+    "twitter": "x",
+    "x": "x",
+    "snapchat": "snapchat",
+    "pinterest": "pinterest",
+    "taboola": "taboola",
+    "outbrain": "outbrain"
+  },
+  "referrer_platform": {
+    "google.com": "google",
+    "linkedin.com": "linkedin",
+    "facebook.com": "meta",
+    "instagram.com": "meta",
+    "bing.com": "microsoft",
+    "reddit.com": "reddit",
+    "tiktok.com": "tiktok",
+    "t.co": "x",
+    "twitter.com": "x",
+    "x.com": "x"
+  },
+  "ai_platform": {
+    "chatgpt.com": "chatgpt",
+    "chat.openai.com": "chatgpt",
+    "claude.ai": "claude",
+    "perplexity.ai": "perplexity",
+    "gemini.google.com": "gemini",
+    "copilot.microsoft.com": "copilot",
+    "grok.com": "grok",
+    "x.ai": "grok",
+    "deepseek.com": "deepseek",
+    "mistral.ai": "mistral",
+    "phind.com": "phind",
+    "poe.com": "poe",
+    "you.com": "you",
+    "meta.ai": "meta-ai",
+    "character.ai": "character-ai"
+  },
+  "search_hosts": [
+    "duckduckgo.com",
+    "yahoo.com",
+    "ecosia.org",
+    "baidu.com",
+    "search.brave.com",
+    "startpage.com",
+    "qwant.com",
+    "naver.com",
+    "ask.com"
+  ],
+  "platform_kind": {
+    "chatgpt": "ai",
+    "claude": "ai",
+    "perplexity": "ai",
+    "gemini": "ai",
+    "copilot": "ai",
+    "grok": "ai",
+    "deepseek": "ai",
+    "mistral": "ai",
+    "phind": "ai",
+    "poe": "ai",
+    "you": "ai",
+    "meta-ai": "ai",
+    "character-ai": "ai",
+    "google": "search",
+    "microsoft": "search",
+    "yandex": "search",
+    "meta": "social",
+    "linkedin": "social",
+    "reddit": "social",
+    "tiktok": "social",
+    "x": "social",
+    "snapchat": "social",
+    "pinterest": "social",
+    "taboola": "other",
+    "outbrain": "other"
+  }
+}
