@@ -404,6 +404,11 @@ def main() -> int:
     shutil.copy(ROOT / "style.css", out / "style.css")
     shutil.copy(ROOT / "registry.json", out / "registry.json")
     shutil.copy(ROOT / "schema.json", out / "schema.json")
+    # IndexNow ownership key(s): any *.txt at the repo root whose name is a hex
+    # token. Search engines fetch it to verify a submission came from the owner.
+    for key in ROOT.glob("*.txt"):
+        if re.fullmatch(r"[0-9a-f]{8,}", key.stem):
+            shutil.copy(key, out / key.name)
 
     pages = len(list(out.rglob("index.html")))
     print(f"built {pages} pages into {out}")
