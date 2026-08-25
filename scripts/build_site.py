@@ -409,6 +409,10 @@ def main() -> int:
     for key in ROOT.glob("*.txt"):
         if re.fullmatch(r"[0-9a-f]{8,}", key.stem):
             shutil.copy(key, out / key.name)
+    # Search-engine ownership files served verbatim at the site root: Google
+    # Search Console (googleXXor.html) and Bing (BingSiteAuth.xml).
+    for token in list(ROOT.glob("google*.html")) + list(ROOT.glob("BingSiteAuth.xml")):
+        shutil.copy(token, out / token.name)
 
     pages = len(list(out.rglob("index.html")))
     print(f"built {pages} pages into {out}")
