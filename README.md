@@ -4,7 +4,7 @@
 
 One machine-readable file: [`registry.json`](registry.json). Validated against
 [`schema.json`](schema.json) on every commit. Browse it as pages at
-**[numbat.io/click-id-registry](https://numbat.io/click-id-registry)**.
+**[numbatio.github.io/click-id-registry](https://numbatio.github.io/click-id-registry)**.
 
 ```bash
 curl -sL https://raw.githubusercontent.com/Numbatio/click-id-registry/main/registry.json

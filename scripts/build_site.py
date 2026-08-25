@@ -18,7 +18,7 @@ import re
 import shutil
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-BASE = "https://numbat.io/click-id-registry"
+BASE = "https://numbatio.github.io/click-id-registry"
 
 LINKS = [
     ("Numbat Analytics", "https://numbat.io"),
@@ -229,8 +229,8 @@ def build_index(registry: dict, out: pathlib.Path) -> None:
         "says which parameters prove a paid click, which only look like they "
         "do, and why.</p>",
         '<div class="hero-actions">',
-        '<a class="btn" href="../registry.json">registry.json</a>',
-        '<a class="btn btn-quiet" href="../schema.json">schema.json</a>',
+        '<a class="btn" href="registry.json">registry.json</a>',
+        '<a class="btn btn-quiet" href="schema.json">schema.json</a>',
         "</div>",
         "</section>",
         '<section class="plate-wrap">',
